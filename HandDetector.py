@@ -18,7 +18,7 @@ class HandDetector:
 
 
     def find_hands(self, img, draw=True):
-        img_rgb = cv.cvtColor(img, cv2.COLOR_BGR2RGB)
+        img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
         self.results= self.hands.process(img_rgb)
 
 
@@ -31,7 +31,7 @@ class HandDetector:
     def get_landmarks(self, img, hand_no=0, draw_tips=True):
         lm_list = []
         if self.results and self.results.multi_hand_landmarks:
-            my_hand = self.results.multi_hand_landmarks:
+            my_hand = self.results.multi_hand_landmarks[hand_no]
             h, w, _ = img.shape
             for idx, lm in enumerate(my_hand.landmark):
                 cx, cy = int(lm.x * w), int(lm.y * h)
